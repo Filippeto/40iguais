@@ -8,3 +8,30 @@
 @media(min-width:1500px){.editorial .cards{min-height:1350px}.editorial .art{height:350px}.editorial .card:nth-child(4){top:770px}.editorial .card:nth-child(3){top:640px}}
 @media(max-width:700px){.court-widget{transform:none}.game-touch{display:flex;gap:8px;margin-top:8px}.game-touch button{flex:1;min-height:40px;touch-action:none;background:#ffffff12;border:1px solid #ffffff40;color:var(--cream)}.logo-stage[data-version="2"][data-surface="yellow"] img{width:150px;height:150px;border-width:4px}.editorial-note{position:relative;width:100%;top:auto;right:auto;padding:0 10px 25px;transform:rotate(2deg)}.editorial-note>p{font-size:32px}.note-arrow{position:absolute;bottom:15px;right:20px;font-size:55px}.editorial .cards{display:flex;flex-direction:column;gap:35px;min-height:0;margin:10px 8px 0}.editorial .card,.editorial-playground[data-layout] .card{position:relative;top:auto;left:auto;width:100%;transform:rotate(calc(var(--rotate) * .4))}.editorial .card:hover,.editorial .card:focus-visible{transform:rotate(0) translateY(-5px)}.editorial .art{height:330px}.editorial-playground[data-layout="1"] .cards{flex-direction:column-reverse}.editorial-playground[data-layout="2"] .card:nth-child(odd){order:1}.legacy figure:hover img,.legacy figure:focus-visible img{transform:scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.guga-float{animation:none;will-change:auto}.editorial .card,.legacy figure img{transition:none}}
+
+/* Editorial: keep the mobile gallery in flow, including shuffled layouts. */
+@media (max-width:700px) {
+  .editorial .editorial-playground .card:nth-child(n),
+  .editorial .editorial-playground[data-layout] .card:nth-child(n) {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 100%;
+    transform: none;
+  }
+  .editorial .editorial-playground .card:nth-child(n):hover,
+  .editorial .editorial-playground .card:nth-child(n):focus-visible {
+    transform: translateY(-5px);
+  }
+  .editorial .art {
+    height: clamp(220px, 85vw, 330px);
+    min-width: 0;
+  }
+  .editorial .art img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
