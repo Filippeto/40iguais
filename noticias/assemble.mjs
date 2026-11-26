@@ -9,14 +9,9 @@ await fs.writeFile(adminFile,(await fs.readFile(adminFile,'utf8')).replace('<hea
 const redirect=`<script>if(location.pathname.startsWith('/40iguais/admin/')){try{sessionStorage.setItem('40iguais:admin-route',location.pathname+location.search+location.hash);location.replace('/40iguais/admin/')}catch{location.replace('/40iguais/admin/')}}else{document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('a[href="index.html"]').forEach(a=>a.href='/40iguais/')})}</script>`;
 const missing=path.join(output,'404.html');
 await fs.writeFile(missing,(await fs.readFile(missing,'utf8')).replace('</head>',redirect+'</head>'));
-// Keep the existing presentation and its relative assets reachable at /projeto/.
-const legacy=path.resolve('..');
-if(await fs.stat(path.join(legacy,'index.html')).catch(()=>false)){
- const target=path.join(output,'projeto');await fs.mkdir(target,{recursive:true});
- for(const entry of await fs.readdir(legacy,{withFileTypes:true})){
-  if(entry.name.startsWith('.')||entry.name==='noticias')continue;
-  if(entry.name==='assets'||entry.isFile()&&/\.(html|css|js|svg|png|jpg|jpeg|webp|otf|ttf)$/.test(entry.name))await fs.cp(path.join(legacy,entry.name),path.join(target,entry.name),{recursive:true});
- }
-}
+// Publish the interactive magazine exclusively at /projeto/.
+const presentation=path.resolve('../projeto');
+const target=path.join(output,'projeto');
+await fs.cp(presentation,target,{recursive:true});
 await fs.writeFile(path.join(output,'.nojekyll'),'');
 console.log('Assembled portal, Studio and brand presentation.');

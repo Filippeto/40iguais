@@ -1,0 +1,8 @@
+(() => {
+  const shell=document.querySelector('#shell'),copy=document.querySelector('.legacy-copy'),talisman=document.querySelector('.legacy-talisman'),zone=document.querySelector('.legacy-hover-zone');let observer=null;
+  function resetHover(){talisman.classList.remove('is-hovered');talisman.style.setProperty('--legacy-hover-x','0deg');talisman.style.setProperty('--legacy-hover-y','0deg');talisman.style.setProperty('--legacy-hover-scale','1')}
+  function stop(){observer?.disconnect();observer=null;shell.classList.remove('legacy-copy-visible');resetHover()}
+  function show(){stop();if(innerWidth>760||matchMedia('(prefers-reduced-motion: reduce)').matches){shell.classList.add('legacy-copy-visible');return}observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)&&shell.classList.contains('legacy-active')){shell.classList.add('legacy-copy-visible');observer.disconnect();observer=null}},{threshold:.25});observer.observe(copy)}
+  window.addEventListener('magazine:legacyenter',show);window.addEventListener('magazine:legacyleave',stop);
+  zone?.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!shell.classList.contains('legacy-active'))return;const r=zone.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;talisman.classList.add('is-hovered');talisman.style.setProperty('--legacy-hover-x',(-y*12).toFixed(2)+'deg');talisman.style.setProperty('--legacy-hover-y',(x*15).toFixed(2)+'deg');talisman.style.setProperty('--legacy-hover-scale','1.055')});zone?.addEventListener('pointerleave',resetHover);zone?.addEventListener('pointercancel',resetHover);
+})();
