@@ -4,5 +4,6 @@
   "type": "module",
   "scripts": {"dev": "sanity dev", "build": "sanity build", "register": "sanity deploy --external --url https://filippeto.github.io/40iguais/admin"},
   "engines": {"node": ">=22.12"},
-  "dependencies": {"sanity": "6.23.0", "react": "^19.2.2", "react-dom": "^19.2.2", "styled-components": "^6.1.15"}
+  "dependencies": {"sanity": "6.23.0", "react": "^19.2.2", "react-dom": "^19.2.2", "styled-components": "^6.1.15"},
+  "overrides": {"@sanity/cli": "8.28.2"}
 }
