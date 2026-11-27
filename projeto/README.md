@@ -2,9 +2,9 @@
 
 ## Como experimentar
 
-Extraia todos os arquivos juntos e abra index.html no Chrome ou outro navegador moderno. O modelo 3D, as fontes originais e as imagens estão incluídos; não é necessário servidor ou conexão à internet para experimentar.
+Extraia todos os arquivos juntos e abra index.html no Chrome ou outro navegador moderno. O modelo 3D e as imagens estão incluídos. A família Carbona Variable é carregada pelo projeto web do Adobe Fonts (https://use.typekit.net/poe6bmd.css), com pesos 400 e 900 e eixo slnt -10 para o estilo Black Slanted. É necessária conexão à internet para carregar a Carbona; sem conexão, a página usa fontes de sistema. O DM Sans continua como recurso local.
 
-1. Capa: arraste a bola com o mouse/toque ou use as setas. Clique em **Virar a bola** uma vez. O símbolo surge, desloca-se para a capa da revista e acompanha a abertura automática.
+1. Capa: arraste a bola com o mouse/toque ou use as setas. Clique em **Virar a bola** uma vez. O símbolo surge; o texto desaparece, seguido do símbolo, e então a revista abre automaticamente.
 2. Abertura: explore as peças com o carrossel e avance ao Manifesto.
 3. Manifesto: o texto é digitado gradualmente; no celular começa quando o artigo entra em vista. **Ler agora** revela o texto completo.
 4. Intervalo: jogue com mouse, toque ou setas. O placar começa em 40 iguais e dois pontos de vantagem decidem o game.
