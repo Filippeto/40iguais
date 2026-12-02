@@ -1,0 +1,26 @@
+/* Desktop: preserve a complete editorial spread inside the usable viewport. */
+@media(min-width:761px){
+  .rio-art{width:100%;max-width:690px;justify-self:center;container-type:inline-size}
+  .rio-poster{column-gap:clamp(18px,3vw,44px);row-gap:clamp(14px,2vh,24px);padding-top:0}
+  .age{padding-top:0;min-width:0}
+  .age b{font-size:clamp(44px,min(18cqw,14svh),126px);letter-spacing:-.055em;margin:10px 0 7px}
+  .age small{line-height:1.2}
+  .portrait{margin-top:0;width:100%}
+  .rio-art figcaption{margin-top:11px}
+}
+@media(min-width:761px) and (max-height:780px){
+  .rio-art{max-width:min(100%,calc((100svh - 220px)*1.5))}
+  .rio-layout,.paris-layout,.duplas-layout,.linhas-layout,.futuro-layout,.final-layout{padding-block:12px}
+  .paris-court{max-height:none}
+  .paris-controls{margin-top:10px}
+  .arcade-chapter .racket-game[data-state=question]{min-height:0;padding:clamp(20px,3vh,34px) clamp(22px,5vw,55px)}
+  .arcade-chapter .racket-game[data-state=question] .racket-content{gap:10px}
+  .arcade-chapter .racket-game[data-state=question] .racket-options button{min-height:48px;padding-block:10px}
+  .arcade-chapter .racket-game[data-state=result] .card-stage canvas{height:min(52svh,510px)}
+  .arcade-heading h2{font-size:clamp(35px,min(5vw,9.4svh),77px)}
+}
+
+@media(min-width:761px) and (max-height:680px){
+  :is(.scene,.rio-chapter,.paris-chapter,.duplas-chapter,.linhas-chapter,.futuro-chapter,.outros-chapter,.match-chapter,.arcade-chapter)>header{min-height:52px}
+  :is(.scene,.rio-chapter,.paris-chapter,.duplas-chapter,.linhas-chapter,.futuro-chapter,.outros-chapter,.match-chapter,.arcade-chapter)>footer{min-height:46px}
+}
