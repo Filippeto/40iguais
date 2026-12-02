@@ -1,0 +1,67 @@
+/* Reading layer: keep editorial interactions, simplify page controls. */
+.linhas-story .detail{justify-content:flex-end}
+.linhas-story .detail a{padding-block:4px}
+.paris-controls #parisPrevSet,.paris-controls #parisNextSet{display:none}
+.paris-controls #parisReplay{border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.team-action,.athlete-action{justify-content:flex-end}
+.reading-nav{display:none}
+@media(min-width:761px){
+  :is(.rio-layout,.paris-layout,.duplas-layout,.linhas-layout,.futuro-layout,.final-layout){gap:clamp(22px,4vw,68px)}
+  .linhas-story{padding:clamp(15px,2vw,26px);gap:clamp(9px,1.5vh,16px)}
+  .linhas-story h3{font-size:clamp(28px,min(3.5vw,6vh),52px)}
+  .linhas-story p{font-size:clamp(13px,1.05vw,16px);line-height:1.45}
+  :is(.rio-copy,.paris-copy,.duplas-copy,.linhas-copy,.futuro-copy,.final-copy) p{max-width:42ch}
+}
+@media(max-width:760px){
+  main.scene,section[id]{touch-action:pan-y pinch-zoom}
+  .reading-nav{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;padding:4px 0 7px;grid-column:1/-1;width:100%;color:inherit}
+  .reading-nav button{border:0;background:transparent;color:inherit;padding:0;font-size:23px;min-width:44px;min-height:44px;margin:0;line-height:1}
+  .reading-nav button:disabled{opacity:.25;cursor:default}
+  .reading-progress{display:grid;justify-items:center;gap:5px;font-size:9px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;text-align:center}
+  .reading-dots{display:flex;gap:5px;align-items:center}
+  .reading-dots i{width:12px;height:2px;background:currentColor;opacity:.25}
+  .reading-dots i.active{opacity:1;height:3px}
+  :is(main.scene,section[id])>footer{flex-wrap:wrap;justify-content:center;gap:4px;min-height:0;padding-top:7px}
+  :is(main.scene,section[id])>footer>.reading-old-nav{display:none}
+  :is(main.scene,section[id])>footer>span,:is(main.scene,section[id])>footer>a{max-width:100%;text-align:center;font-size:9px}
+  .scene .cta{border:0;font-size:11px;min-height:36px;padding:4px 6px}
+  .scene .footer>span:last-of-type{display:none}
+  .linhas-copy h2{margin:9px 0}
+  .linhas-story{gap:8px;padding:12px}
+  .linhas-story h3{font-size:clamp(24px,7vw,32px);margin-bottom:5px}
+  .linhas-story .detail{padding-top:3px}
+  .linhas-story .detail a{padding-block:5px}
+  .linhas-story .pause-art{width:64px}
+  .linhas-story .ce-stat{font-size:66px}
+}
+@media(max-width:760px){
+  .scene .cta{display:none}
+  .rio-layout{padding-block:12px;gap:10px}
+  .rio-footer>a{min-height:20px}
+  .paris-layout{padding-block:12px;gap:10px}
+  .paris-copy h2{margin:10px 0}
+  .paris-controls{margin-top:6px}
+  .paris-controls #parisReplay{min-height:32px}
+  .paris-legend{margin-top:4px}
+  .paris-copy .paris-result{min-height:0}
+  .reading-nav{padding-block:0 3px}
+}
+@media(max-width:760px) and (max-height:740px){
+  :is(.scene,.rio-chapter,.paris-chapter,.duplas-chapter,.linhas-chapter,.futuro-chapter,.outros-chapter,.match-chapter)>header{min-height:47px}
+  .scoreboard{width:min(100%,36svh)}
+  .scoreboard .digits{font-size:clamp(90px,25svh,175px)}
+  .rio-art{width:min(100%,43svh)}
+  .age b{font-size:clamp(45px,11svh,74px)}
+  .paris-court{max-height:23svh}
+  .paris-copy h2,.duplas-copy h2,.futuro-copy h2,.linhas-copy h2,.final-copy h2{font-size:clamp(35px,10.5vw,55px)}
+  .duplas-layout,.linhas-layout,.futuro-layout,.final-layout{padding-block:10px;gap:8px}
+  .team-card,.athlete-card{min-height:0;padding:8px}
+  .team-names,.athlete-name{margin:6px 0}
+  .team-number{margin:7px 0}
+  .athlete-award{min-height:0;margin:3px 0 6px}
+  .team-action,.athlete-action{padding-top:4px}
+  .duplas-details,.futuro-detail{margin-top:6px;padding:9px}
+  .tournament-row{margin:6px 0}
+}
+/* Programmatic chapter-heading focus announces the new spread without a decorative outline. */
+:is(main.scene,section[id]) h2[tabindex="-1"]:focus{outline:none}
