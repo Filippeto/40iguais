@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+<defs>
+  <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r=".8" fill="#14467e"/></pattern>
+  <g id="ball" stroke="#010101" stroke-width="1.7" stroke-linecap="round"><circle r="14" fill="#f4ff1f"/><path d="M-11-8Q-1-5 1 4T11 8M5-13Q9-5 14-4" fill="none"/><path d="M-5 12Q9 6 11-8A14 14 0 0 1-5 12" fill="url(#dots)" stroke="none"/></g>
+  <g id="racket" stroke="#010101" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-32" rx="25" ry="34" fill="#fffeee"/><ellipse cy="-32" rx="20" ry="28" fill="none" stroke="#14467e" stroke-width="1.1"/><path d="M-15-53V-13M-7-59V-5M0-60V-4M7-59V-5M15-53V-13M-15-51H15M-19-42H19M-20-32H20M-19-22H19M-15-13H15" fill="none" stroke="#14467e" stroke-width=".65"/><path d="M-17-7L-5 13V50Q0 54 5 50V13L17-7" fill="#fffeee"/><path d="M-5 25H5V50Q0 54-5 50Z" fill="#cc4319"/><path d="M-4 31L4 28M-4 38L4 35M-4 45L4 42" stroke="#fffeee" stroke-width="1"/></g>
+  <g id="cup" stroke="#010101" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-22-31H22L18-8Q16 7 0 9Q-16 7-18-8Z" fill="#fffeee"/><path d="M-22-26H-34Q-37-4-17 0M22-26H34Q37-4 17 0" fill="none"/><path d="M0 9V25M-13 25H13L17 31H-17Z" fill="#fffeee"/><path d="M-18-25H18" stroke="#cc4319" stroke-width="1.7"/><path d="M10-28H20L16-9Q15 0 8 3Z" fill="url(#dots)" stroke="none"/></g>
+</defs>
+<!-- 01: movimento -->
+<g transform="translate(120 120)"><g transform="translate(22 -4) rotate(29)"><use href="#racket"/></g><path d="M-69-13H-20M-61 0H-28M-49 12H-14" fill="none" stroke="#fffeee" stroke-width="2" stroke-linecap="round"/><path d="M-69-16H-20M-61-3H-28M-49 9H-14" fill="none" stroke="#010101" stroke-width="1.2" stroke-linecap="round"/><use href="#ball" transform="translate(-18 -8)"/></g>
+<!-- 02: parceria -->
+<g transform="translate(360 120)"><g transform="translate(-15 -3) rotate(-32)"><use href="#racket"/></g><g transform="translate(15 -3) rotate(32)"><use href="#racket"/></g><use href="#ball" transform="translate(0 55) scale(.72)"/></g>
+<!-- 03: pausa -->
+<g transform="translate(120 360)" stroke="#010101" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-64 10Q-65-13-53-27L-36-20Q-22-24-13-9L3 4Q18 7 24 20V29H-64Z" fill="#fffeee"/><path d="M-63 22H24M-52-24Q-48-9-34-7L-21-11M-48 2Q-33 5-22 15M-48 2L-38-2M-39 3L-29 0M-30 7L-20 4" fill="none"/><path d="M-60 18Q-43 23-26 21" stroke="#14467e" stroke-width="2" fill="none"/><path d="M-24 15Q-7 31-23 39Q-45 43-41 53" fill="none" stroke="#cc4319" stroke-width="1.6"/><path d="M-52 7Q-48 14-46 18H-59V7Z" fill="url(#dots)" stroke="none"/><use href="#ball" transform="translate(47 22) scale(.83)"/></g>
+<!-- 04: conquistas -->
+<g transform="translate(360 360)"><use href="#cup" transform="translate(-24 -10) scale(1.1)"/><use href="#cup" transform="translate(29 12) scale(.82)"/><use href="#ball" transform="translate(0 49) scale(.65)"/></g>
+</svg>
