@@ -65,3 +65,33 @@
 }
 /* Programmatic chapter-heading focus announces the new spread without a decorative outline. */
 :is(main.scene,section[id]) h2[tabindex="-1"]:focus{outline:none}
+/* Continuous editorial reading, only on mobile. Desktop keeps its spreads. */
+.scroll-cover-cta,.scroll-reading-progress{display:none}
+@media(max-width:760px){
+  .mobile-scroll :is(.rio-chapter,.paris-chapter,.duplas-chapter,.linhas-chapter,.futuro-chapter,.outros-chapter,.match-chapter){display:grid}
+  .mobile-scroll :is(.rio-chapter,.paris-chapter,.duplas-chapter,.linhas-chapter,.futuro-chapter,.outros-chapter,.match-chapter):not(.visible) *{animation-play-state:paused}
+  .mobile-scroll .reading-nav{display:none}
+  .mobile-scroll .scroll-cover-cta{display:inline-flex;order:5;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:9px 16px;color:var(--acid);border:1px solid var(--acid);font-size:11px;font-weight:700;text-decoration:none;text-transform:uppercase;letter-spacing:.06em}
+  .scroll-cover-cta span{font-size:19px;line-height:1}
+  .mobile-scroll .scroll-reading-progress{display:block;position:fixed;z-index:100;top:0;left:0;right:0;height:3px;background:#01010122;pointer-events:none}
+  .scroll-reading-progress i{display:block;height:100%;background:#f4ff1f;box-shadow:0 0 0 1px #01010133;transform:scaleX(0);transform-origin:left center}
+  .mobile-scroll :is(main.scene,section[id])>footer{min-height:42px;padding-block:7px}
+  .mobile-scroll .match-restart{border:0;text-decoration:underline;padding:4px 8px}
+  .mobile-scroll .scene .footer{gap:8px}
+  .mobile-scroll .linhas-story .detail{padding-top:5px}
+  .mobile-scroll .arcade-chapter.visible{scroll-margin-top:3px}
+  .mobile-scroll #arcadeTitle,.mobile-scroll #racketQuestion,.mobile-scroll #racketProfile{outline:none}
+}
+@media(prefers-reduced-motion:reduce){.mobile-scroll *{animation-play-state:running!important}}
+/* A small visual cue reinforces the continuous vertical reading direction. */
+@media(max-width:760px){
+  .mobile-scroll :is(#scene,#next,#paris,#duplas,#linhas,#futuro,#outros)>footer{position:relative;padding-inline:18px}
+  .mobile-scroll :is(#scene,#next,#paris,#duplas,#linhas,#futuro,#outros)>footer::after{content:'';position:absolute;right:3px;top:50%;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-65%) rotate(45deg);opacity:.8;pointer-events:none}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+  .mobile-scroll :is(#scene,#next,#paris,#duplas,#linhas,#futuro,#outros)>footer::after{animation:scroll-hint-float 1.8s ease-in-out infinite}
+}
+@keyframes scroll-hint-float{
+  0%,100%{transform:translateY(calc(-65% - 2px)) rotate(45deg)}
+  50%{transform:translateY(calc(-65% + 2px)) rotate(45deg)}
+}

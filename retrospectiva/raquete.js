@@ -23,6 +23,9 @@
   function openQuiz(from){
     if(!animals.src){animals.src='tenistas-colecao.png';moves.src='tenistas-animacao.png';transitionSprites.src='tenistas-transicoes.png';backgrounds.src='tenistas-cenarios-intermediarios.png'}
     origin=from;
+    if(document.documentElement.classList.contains('mobile-scroll')){
+      $('arcade').classList.add('visible');$('arcade').inert=false;$('closeArcade').textContent=from==='scene'?'↑ VOLTAR À CAPA':'↑ MATCH POINT';reset();$('arcadeTitle').focus({preventScroll:true});$('arcade').scrollIntoView({behavior:from==='scene'||reduced.matches?'instant':'smooth'});return;
+    }
     if(from==='scene'){$('scene').hidden=true;$('scene').inert=true}else{$('match').classList.remove('visible');$('match').inert=true}
     $('arcade').classList.add('visible');$('arcade').inert=false;$('closeArcade').textContent=from==='scene'?'← VOLTAR À CAPA':'← MATCH POINT';window.scrollTo(0,0);reset();$('arcadeTitle').focus({preventScroll:true});
   }
@@ -30,6 +33,7 @@
   $('coverArcade').addEventListener('click',()=>openQuiz('scene'));
   $('closeArcade').addEventListener('click',()=>{
     $('arcade').classList.remove('visible');$('arcade').inert=true;
+    if(document.documentElement.classList.contains('mobile-scroll')){const target=$(origin);target.scrollIntoView({behavior:'instant'});$(origin==='scene'?'coverArcade':'openArcade').focus({preventScroll:true});return;}
     if(origin==='scene'){$('scene').hidden=false;$('scene').inert=false;$('coverArcade').focus({preventScroll:true})}
     else{$('match').classList.add('visible');$('match').inert=false;$('openArcade').focus({preventScroll:true})}
     window.scrollTo(0,0);
