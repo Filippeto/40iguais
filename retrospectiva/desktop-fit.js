@@ -1,6 +1,6 @@
 (()=>{
   const desktop=matchMedia('(min-width:761px)');
-  const layouts={scene:'.content',next:'.rio-layout',paris:'.paris-layout',duplas:'.duplas-layout',linhas:'.linhas-layout',futuro:'.futuro-layout',outros:'.final-layout',match:'.final-layout',arcade:'.arcade-layout'};
+  const layouts={scene:'.content',next:'.rio-layout',paris:'.paris-layout',duplas:'.duplas-layout',linhas:'.linhas-layout',maria:'.maria-layout',futuro:'.futuro-layout',outros:'.final-layout',match:'.final-layout',arcade:'.arcade-layout'};
   const pages=Object.keys(layouts).map(id=>document.getElementById(id)).filter(Boolean);
   let frame=0,active=null;
   function clear(layout){if(!layout)return;layout.style.removeProperty('zoom');layout.style.removeProperty('width');layout.removeAttribute('data-fit-scale')}

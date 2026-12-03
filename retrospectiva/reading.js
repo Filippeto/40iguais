@@ -1,7 +1,7 @@
 (()=>{
- const ids=['scene','next','paris','duplas','linhas','futuro','outros','match'];
- const forward=['start','toParis','toDuplas','toLinhas','toFuturo','toOutros','toMatch','openArcade'];
- const backward=[null,'back','backRio','backParis','backDuplas','backLinhas','backFuturo','backOutros'];
+ const ids=['scene','next','paris','duplas','linhas','maria','futuro','outros','match'];
+ const forward=['start','toParis','toDuplas','toLinhas','toMaria','toFuturo','toOutros','toMatch','openArcade'];
+ const backward=[null,'back','backRio','backParis','backDuplas','backFromMaria','backLinhas','backFuturo','backOutros'];
  const pages=ids.map(id=>document.getElementById(id)),arcade=document.getElementById('arcade'),root=document.documentElement;
  const mobile=matchMedia('(max-width:760px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
  const interactive='button,a,input,select,textarea,[contenteditable],.paris-court,.racket-game';
@@ -23,7 +23,7 @@
  }
  function update(){
    frame=0;if(!scrollMode)return;mobileCurrent=visiblePage();
-   const total=Math.max(1,scrollY+pages[7].getBoundingClientRect().bottom-innerHeight);
+   const total=Math.max(1,scrollY+pages.at(-1).getBoundingClientRect().bottom-innerHeight);
    fill.style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/total))+')';
    const paris=pages[2].getBoundingClientRect(),on=paris.top<innerHeight*.8&&paris.bottom>innerHeight*.2;
    if(on&&!parisPlaying){parisPlaying=true;if(!pages[2].dataset.scrollPlayed){pages[2].dataset.scrollPlayed='true';document.dispatchEvent(new Event('scroll-paris-enter'))}}
