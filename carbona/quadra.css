@@ -19,7 +19,7 @@ header img{width:clamp(85px,8vw,150px);display:block;filter:invert(1)}
 h2{font-size:clamp(48px,6.3vw,135px);line-height:.94}
 .cover,.board,.work{margin:auto 0;padding:6svh 0}
 .cover{display:grid;gap:4svh}
-.meta,.cover .row:last-child{color:var(--accent)}
+.meta,#gesture{color:var(--accent)}
 .cover .row:last-child{color:var(--fg)}
 h1,.end{display:flex;align-items:center;justify-content:center}
 h1{position:relative;padding:2.2vw 0}
