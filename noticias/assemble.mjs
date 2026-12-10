@@ -15,6 +15,7 @@ const target=path.join(output,'projeto');
 await fs.cp(presentation,target,{recursive:true});
 // Independent special; preserve the existing presentation and portal entry.
 await fs.cp(path.resolve('../retrospectiva'),path.join(output,'retrospectiva'),{recursive:true});
+await fs.cp(path.resolve('../carbona'),path.join(output,'carbona'),{recursive:true});
 // Until the editorial launch, use the brand presentation as the public entry.
 // Keep the portal home and its existing articles available for review.
 const portalHome=path.join(output,'index.html');

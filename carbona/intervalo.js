@@ -1,0 +1,131 @@
+// Intervalo de 40 segundos. A camada visual nunca intercepta a interação.
+;(()=>{
+  const image=document.querySelector('#globe img')
+  const motion=matchMedia('(prefers-reduced-motion: reduce)')
+  let delay=40000
+  let timer, animation, layer, pressed=false
+  function blocked(){
+    return document.hidden || motion.matches || pressed ||
+      document.body.classList.contains('paused') ||
+      document.activeElement?.matches('input[type=text],input:not([type]),textarea,[contenteditable=true]')
+  }
+  function reset(){
+    clearTimeout(timer)
+    if(layer){
+      cancelAnimationFrame(animation)
+      layer.remove()
+      layer=null
+    }
+    if(!blocked())timer=setTimeout(start,delay)
+  }
+  function start(){
+    if(blocked()||!image.naturalWidth||layer)return
+    delay=40000
+    const width=innerWidth,height=innerHeight
+    const scale=Math.min(devicePixelRatio,2,Math.sqrt(3800000/(width*height)))
+    const radius=Math.sqrt(width*height/(width<700?260:470))
+    const balls=[]
+    const canvas=document.createElement('canvas')
+    canvas.setAttribute('aria-hidden','true')
+    canvas.id='intervalo'
+    canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:999;pointer-events:none'
+    canvas.width=Math.round(width*scale)
+    canvas.height=Math.round(height*scale)
+    const ctx=canvas.getContext('2d')
+    if(!ctx)return
+    layer=canvas
+    document.body.append(canvas)
+    const icon=document.createElement('canvas')
+    const size=Math.ceil(2.7*radius*scale)
+    icon.width=icon.height=size
+    const pen=icon.getContext('2d')
+    pen.drawImage(image,0,0,size,size)
+    pen.strokeStyle='#010101'
+    pen.lineWidth=Math.max(2,size*.011)
+    pen.beginPath()
+    pen.arc(size/2,size/2,size/2-pen.lineWidth/2,0,2*Math.PI)
+    pen.stroke()
+    let area=0,elapsed=0,previous=performance.now(),next=0,filledAt=0
+    function drop(){
+      const r=radius*(.76+Math.random()*.49)
+      const x=r+Math.random()*(width-2*r)
+      balls.push({r,x,y:-r,vx:(Math.random()-.5)*width*.35,vy:height*.14,
+        angle:Math.random()*6.28,spin:(Math.random()-.5)*8})
+      area+=Math.PI*r*r
+    }
+    function step(dt){
+      for(const b of balls){
+        b.vy+=height*3.3*dt
+        b.x+=b.vx*dt
+        b.y+=b.vy*dt
+        b.angle+=b.spin*dt
+      }
+      // Resolver os contatos entre discos e dissipar energia a cada quique.
+      for(let pass=0;pass<4;pass++){
+        for(let i=0;i<balls.length;i++){
+          const a=balls[i]
+          for(let j=0;j<i;j++){
+            const b=balls[j],dx=b.x-a.x,dy=b.y-a.y,rr=a.r+b.r
+            const d2=dx*dx+dy*dy
+            if(d2>=rr*rr||!d2)continue
+            const d=Math.sqrt(d2),nx=dx/d,ny=dy/d
+            const f=b.r*b.r/(a.r*a.r+b.r*b.r)
+            const gap=rr-d
+            a.x-=nx*gap*f;a.y-=ny*gap*f
+            b.x+=nx*gap*(1-f);b.y+=ny*gap*(1-f)
+            const speed=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny
+            if(speed>=0)continue
+            const impulse=-speed*(speed < -height*.22?1.52:1)
+            a.vx-=nx*impulse*f;a.vy-=ny*impulse*f
+            b.vx+=nx*impulse*(1-f);b.vy+=ny*impulse*(1-f)
+            a.spin*=.94;b.spin*=.94
+            a.vx*=.994;b.vx*=.994
+          }
+          if(a.x<a.r||a.x>width-a.r){
+            a.x=Math.max(a.r,Math.min(width-a.r,a.x))
+            a.vx*=-.65
+          }
+          if(a.y>height-a.r){
+            a.y=height-a.r
+            a.vy=a.vy>height*.21?-a.vy*.62:0
+            a.vx*=.94
+            a.spin=a.spin*.65+.35*a.vx/a.r
+          }
+        }
+      }
+    }
+    function tick(now){
+      const dt=Math.min(.05,(now-previous)/1000)
+      previous=now;elapsed+=dt
+      if(!filledAt&&elapsed>=next){
+        drop()
+        next=elapsed+Math.max(.034,.6*Math.exp(-elapsed*.54))*(.65+Math.random()*.7)
+        if(area>width*height*1.02)filledAt=elapsed
+      }
+      const count=Math.ceil(dt*100)
+      for(let i=0;i<count;i++)step(dt/count)
+      ctx.resetTransform()
+      ctx.clearRect(0,0,canvas.width,canvas.height)
+      for(const b of balls){
+        const c=Math.cos(b.angle)*scale,s=Math.sin(b.angle)*scale
+        ctx.setTransform(c,s,-s,c,b.x*scale,b.y*scale)
+        ctx.drawImage(icon,-b.r,-b.r,2*b.r,2*b.r)
+      }
+      if(!filledAt||elapsed-filledAt<1.7)animation=requestAnimationFrame(tick)
+    }
+    animation=requestAnimationFrame(tick)
+  }
+  const options={capture:true,passive:true}
+  for(const event of ['pointermove','keydown','input','click','scroll','wheel','focusin','focusout','resize','pageshow']){
+    window.addEventListener(event,reset,options)
+  }
+  window.addEventListener('pointerdown',()=>{pressed=true;reset()},options)
+  for(const event of ['pointerup','pointercancel','blur']){
+    window.addEventListener(event,()=>{pressed=false;reset()},options)
+  }
+  document.addEventListener('visibilitychange',reset)
+  motion.addEventListener('change',reset)
+  new MutationObserver(reset).observe(document.body,{attributeFilter:['class']})
+  reset()
+})()
+

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#010101">
+<title>Carbona Variable | 40iguais</title>
+<link rel="icon" href="../projeto/assets/svg/favicon.svg">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/poe6bmd.css">
+<link rel="stylesheet" href="quadra.css">
+<script defer src="jogo.js"></script>
+<script defer src="../projeto/ball-data.js"></script>
+<script defer src="../projeto/ball-renderer.js"></script>
+<script defer src="giro.js"></script>
+<script defer src="intervalo.js"></script>
+<main>
+<section id="capa" aria-label="Carbona Variable">
+<header><a href="../projeto/"><img src="../projeto/assets/svg/Logo-1.svg" alt="40iguais"></a><span>Estudo tipográfico</span><a href="#lab">Laboratório ↗</a></header>
+<div class="cover">
+<div class="row meta"><span>Carbona Variable</span><span>Carlos Mignot &nbsp; / &nbsp; Plau</span></div>
+<h1 aria-label="Carbona"><span id="first" class="type">CARB</span><span class="end"><button id="globe" aria-label="Gire a bola com as setas ou pressione Enter para revelar o símbolo" aria-pressed="false"><img src="../projeto/assets/svg/Logo-Icon.svg" alt=""><canvas id="orb"></canvas></button><span id="last" class="type">NA</span></span></h1>
+<div class="row"><span id="gesture">Arraste a bola para mudar as letras</span><button id="pause">Pausar</button></div>
+</div>
+<footer><span>01 &nbsp; / &nbsp; 04</span><div class="track" aria-hidden="true"></div><a href="#formas">O desenho da letra ↓</a></footer>
+</section>
+<section id="formas" aria-label="O desenho da letra">
+<header><span>02 &nbsp; / &nbsp; 04</span><span>Carbona Variable</span><a href="#placar">O placar ↓</a></header>
+<div class="study">
+<div class="editorial"><h2>O desenho <br>da letra</h2>
+<p id="note"></p>
+<div id="glyphs" aria-label="Escolha um caractere"></div>
+</div>
+<div class="proof">
+<div class="row"><span>400 &nbsp; Regular</span><span>900 &nbsp; Black</span></div>
+<div id="glass">
+<div class="cut"><span class="type">a</span></div>
+<div class="cut"><span class="type">a</span></div>
+<div class="rule"></div>
+<input aria-label="Comparar Regular e Black" id="compare" type="range" value="50">
+</div>
+<div class="row"><span>Arraste para comparar</span><button id="swap">Ver inteiro ↔</button></div>
+</div>
+</div>
+</section>
+<section id="placar" aria-label="Placar interativo">
+<header><span>03 &nbsp; / &nbsp; 04</span><span>40iguais</span><a href="#lab">Laboratório ↓</a></header>
+<div class="board">
+<div class="row"><span id="status" role="status">Iguais</span><button id="tie">Igualar ↺</button></div>
+<div id="score">
+<button aria-label="Vantagem à esquerda"><span class="type">40</span></button>
+<button aria-label="Vantagem à direita"><span class="type">40</span></button>
+<div class="net"></div>
+<input type="range" min="-100" max="100" value="0" id="adv" aria-label="Mover a rede">
+</div>
+<div class="row"><span>Arraste a rede até a vantagem</span><span>40 &nbsp; / &nbsp; AD</span></div>
+</div>
+</section>
+<section id="lab" aria-label="Laboratório tipográfico" class="paper">
+<header><span>04 &nbsp; / &nbsp; 04</span><span>Carbona Variable</span><a href="#capa">Capa ↑</a></header>
+<div class="work">
+<div class="labtitle"><h2>Laboratório</h2><div id="colors" aria-label="Cores"></div></div>
+<div id="pad">
+<svg id="poster" viewBox="0 0 800 1000" role="img" aria-label="IGUALDADE" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="upper"><path d="M0 0H800V125L0 297Z"/></clipPath>
+<clipPath id="lower"><path d="M0 309L800 137V400H0Z"/></clipPath>
+
+</defs>
+<g id="art"></g>
+</svg>
+</div>
+<div class="panel">
+<div class="row caption"><span id="folio"></span><span id="studyTitle"></span><button id="replay">Repetir ↻</button></div>
+<p id="studyNote" aria-live="polite"></p>
+<div class="row wordbar">
+<div id="presets" role="group" aria-label="Expressões do tênis">
+<button aria-pressed="true">IGUALDADE</button>
+<button aria-pressed="false">VANTAGEM</button>
+<button aria-pressed="false">BREAK POINT</button>
+<button aria-pressed="false">TIE-BREAK</button>
+<button aria-pressed="false">GAME, SET, MATCH</button>
+<button aria-pressed="false">SAIBRO</button>
+<button aria-pressed="false">40IGUAIS</button>
+</div>
+<button id="reset">Redefinir ↺</button>
+</div>
+<div id="axes">
+<label>Peso <output></output><input id="weight" type="range" min="200" max="900" value="900"></label>
+<label>Inclinação <output></output><input id="angle" type="range" min="-10" max="0" step=".1" value="0"></label>
+<label>Mono <output></output><input id="mono" type="range" value="0"></label>
+</div>
+<p id="axisNote">Altere o peso e observe como o espaço dentro das letras muda.</p>
+<div id="cuts" hidden><button>Regular</button><button>Black</button><button>Black Slanted</button></div>
+<div id="warning" hidden>Prévia com cortes fixos. Os eixos contínuos dependem do Adobe Fonts.</div>
+</div>
+</div>
+<footer id="credits"><a href="../projeto/">40iguais ↗</a><span>Direção de arte &nbsp; Filippe Moreira</span><a href="https://plau.design/fontes/carbona/">Carbona &nbsp; Carlos Mignot / Plau ↗</a></footer>
+</section>
+</main></html>
