@@ -23,13 +23,13 @@ h2{font-size:clamp(48px,6.3vw,135px);line-height:.94}
 .cover .row:last-child{color:var(--fg)}
 h1,.end{display:flex;align-items:center;justify-content:center}
 h1{position:relative;padding:2.2vw 0}
-h1:before,h1:after{content:"";position:absolute;inset:0;border-block:1px solid var(--line);opacity:.48;pointer-events:none}
-h1:after{inset:-5px 0;border:0;border-inline:1px solid var(--line)}
 h1 .type{letter-spacing:-.067em;padding-right:.055em;line-height:.86}
 #globe{flex:none;width:.86em;height:.86em;margin:0 -.045em;position:relative;cursor:grab;touch-action:none;border-radius:50%;user-select:none}
 #globe:active{cursor:grabbing}
 #globe img,#orb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#globe img{width:83.33%;height:83.33%;margin:auto}
+#globe img,#orb{width:83.33%;height:83.33%;margin:auto;border-radius:50%}
+#orb{visibility:hidden}
+#globe.loaded #orb{visibility:visible}
 #globe.loaded img{visibility:hidden}
 .track{flex:1;height:12px;margin-inline:3vw;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 12px);opacity:.45;position:relative}
 .track:after{content:"";position:absolute;left:var(--tick,99%);top:-4px;width:3px;height:20px;background:var(--accent)}
