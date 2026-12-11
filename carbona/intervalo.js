@@ -1,8 +1,8 @@
-// Intervalo de 40 segundos. A camada visual nunca intercepta a interação.
+// Intervalo de 20 segundos. A camada visual nunca intercepta a interação.
 ;(()=>{
   const image=document.querySelector('#globe img')
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
-  let delay=40000
+  const delay=20000
   let timer, animation, layer, pressed=false
   function blocked(){
     return document.hidden || motion.matches || pressed ||
@@ -20,7 +20,6 @@
   }
   function start(){
     if(blocked()||!image.naturalWidth||layer)return
-    delay=40000
     const width=innerWidth,height=innerHeight
     const scale=Math.min(devicePixelRatio,2,Math.sqrt(3800000/(width*height)))
     const radius=Math.sqrt(width*height/(width<700?260:470))
