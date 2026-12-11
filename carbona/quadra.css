@@ -198,3 +198,40 @@ h1{min-width:0}
   #poster{width:auto;height:100%;max-width:100%}
  }
 }
+
+/* Onda tipográfica. A grade permanece imóvel enquanto as palavras se alternam. */
+#onda{height:100svh;min-height:360px}
+#onda header,#onda footer{flex:none;min-height:clamp(44px,7svh,86px)}
+#wavePause{padding:12px 0}
+#waveGrid{flex:1;min-height:0;margin:1.5svh -3vw;display:grid;overflow:hidden;contain:strict}
+#waveGrid svg{display:block;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden}
+#waveGrid text{
+ font-family:carbona-variable,Carbona,Arial,sans-serif;
+ font-weight:900;letter-spacing:-.06em;text-anchor:middle;fill:var(--k);
+ font-variation-settings:"wght" 900,"slnt" -10;
+ transform-box:view-box;
+}
+#waveGrid .echo{
+ animation:waveType 12s ease-in-out infinite,waveSwap 12s cubic-bezier(.65,0,.25,1) infinite;
+ animation-delay:var(--phase),var(--swap);animation-play-state:paused
+}
+#waveGrid.running .echo{animation-play-state:running}
+@keyframes waveType{
+ 0%,50%,100%{font-variation-settings:"wght" 200,"slnt" 0}
+ 25%,75%{font-variation-settings:"wght" 900,"slnt" -10}
+}
+@keyframes waveSwap{
+ 0%,45%{transform:translateY(0);opacity:1}
+ 50%,90%{transform:translateY(-102%);opacity:0}
+ 91%,95%{transform:translateY(102%);opacity:0}
+ 100%{transform:translateY(0);opacity:1}
+}
+@media(max-width:740px){
+ #onda #credits{padding:12px 0;gap:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ #waveGrid .echo{animation:none}
+ #waveGrid .echo:last-child{display:none}
+ #waveGrid svg:nth-child(even) .echo{display:none}
+ #waveGrid svg:nth-child(even) .echo:last-child{display:block}
+}

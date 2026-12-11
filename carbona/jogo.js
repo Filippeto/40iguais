@@ -371,3 +371,70 @@ document.fonts.ready.then(()=>{
  }else if(!changes('MONO',0,100))axes[2].parentElement.hidden=true
  probe.remove();layout()
 })
+
+// Dois TÊNIS dividem a mesma célula com um 40IGUAIS, meio ciclo depois.
+;(()=>{
+ const field=$('#waveGrid'),toggle=$('#wavePause')
+ if(!field)return
+ let inView=false,held=false,lastGrid=''
+ function sync(){
+   const blocked=reduced.matches||document.body.classList.contains('paused')
+   toggle.hidden=blocked
+   toggle.textContent=held?'Retomar onda':'Pausar onda'
+   field.classList.toggle('running',inView&&!document.hidden&&!held&&!blocked)
+ }
+ toggle.onclick=()=>{held=!held;sync()}
+ reduced.addEventListener('change',sync)
+ document.addEventListener('visibilitychange',sync)
+ new MutationObserver(sync).observe(document.body,{attributeFilter:['class']})
+ new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync()}).observe(field)
+ function build(){
+   const width=field.clientWidth,height=field.clientHeight
+   if(!width||!height)return
+   const columns=Math.max(1,Math.min(5,Math.round(width/Math.max(400,height*.82))))
+   const rows=Math.max(2,Math.min(15,Math.round(height*5*columns/width)))
+   const grid=columns+'x'+rows
+   if(lastGrid===grid)return
+   lastGrid=grid
+   field.style.gridTemplateColumns='repeat('+columns+',minmax(0,1fr))'
+   field.style.gridTemplateRows='repeat('+rows+',minmax(0,1fr))'
+   const cells=[]
+   for(let y=0;y<rows;y++)for(let x=0;x<columns;x++){
+     // A frente mais pesada percorre a diagonal. Todos começam com TÊNIS.
+     const lag=3.3*y/(rows-1)+1.65*x/columns
+     const word=(label,cx,phase,offset=0)=>'<text class="echo" x="'+cx+'" y="95" font-size="100" style="--phase:'+(phase+offset).toFixed(3)+'s;--swap:'+phase.toFixed(3)+'s">'+label+'</text>'
+     cells.push('<svg viewBox="0 0 540 106" aria-hidden="true">'+
+       word('TÊNIS',134,lag-5.1)+word('TÊNIS',404,lag-5.1,.825/columns)+
+       word('40IGUAIS',269,lag-11.1)+'</svg>')
+   }
+   field.innerHTML=cells.join('')
+   measure()
+ }
+ function measure(){
+   const svg=field.firstElementChild
+   if(!svg)return
+   const probe=svg.firstElementChild.cloneNode(false)
+   probe.removeAttribute('class')
+   probe.setAttribute('visibility','hidden')
+   probe.setAttribute('font-size','100')
+   svg.append(probe)
+   for(const [label,space] of [['TÊNIS',252],['40IGUAIS',514]]){
+     probe.textContent=label
+     let span=0
+     for(const [weight,angle] of [[200,0],[550,-5],[900,-10]]){
+       probe.style.fontVariationSettings='"wght" '+weight+',"slnt" '+angle
+       span=Math.max(span,probe.getComputedTextLength()+7)
+     }
+     const size=Math.min(99,space*100/span)
+     for(const el of field.querySelectorAll('.echo')){
+       if(el.textContent!==label)continue
+       el.setAttribute('font-size',size)
+       el.setAttribute('y',53+size*(label==='TÊNIS'?.45:.355))
+     }
+   }
+   probe.remove()
+ }
+ build();sync()
+ new ResizeObserver(build).observe(field)
+ document.fonts.ready.then(measure)
+})()
