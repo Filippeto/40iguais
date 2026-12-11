@@ -1,9 +1,9 @@
-// Intervalo de 20 segundos. A camada visual nunca intercepta a interação.
+// Intervalo de 20 segundos. O primeiro gesto espalha as bolas sem acionar links sob elas.
 ;(()=>{
   const image=document.querySelector('#globe img')
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
   const delay=20000
-  let timer, animation, layer, pressed=false
+  let timer, animation, layer, pressed=false, scatter
   function blocked(){
     return document.hidden || motion.matches || pressed ||
       document.body.classList.contains('paused') ||
@@ -15,6 +15,7 @@
       cancelAnimationFrame(animation)
       layer.remove()
       layer=null
+      scatter=null
     }
     if(!blocked())timer=setTimeout(start,delay)
   }
@@ -27,7 +28,7 @@
     const canvas=document.createElement('canvas')
     canvas.setAttribute('aria-hidden','true')
     canvas.id='intervalo'
-    canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:999;pointer-events:none'
+    canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:999;touch-action:pan-y pinch-zoom'
     canvas.width=Math.round(width*scale)
     canvas.height=Math.round(height*scale)
     const ctx=canvas.getContext('2d')
@@ -52,8 +53,58 @@
         angle:Math.random()*6.28,spin:(Math.random()-.5)*8})
       area+=Math.PI*r*r
     }
+    let clearing=false, lastX, lastY
+    function wake(){
+      if(animation)return
+      previous=performance.now()
+      animation=requestAnimationFrame(tick)
+    }
+    function launch(b,x,y){
+      const dx=b.x-x,dy=b.y-y,d=Math.hypot(dx,dy)||1
+      const speed=Math.min(height*.95,radius*17)
+      b.vx=dx/d*speed+(Math.random()-.5)*speed*.45
+      b.vy=(dy/d*.85-.55)*speed
+      b.spin=b.vx/b.r
+      b.flying=true
+    }
+    function sweep(x,y){
+      clearing=true
+      const diagonal=Math.hypot(width,height)
+      for(const b of balls){
+        if(!b.flying&&b.at==null){
+          b.at=elapsed+.55*Math.hypot(b.x-x,b.y-y)/diagonal
+          b.fromX=x
+          b.fromY=y
+        }
+      }
+      wake()
+    }
+    scatter=(event,tap)=>{
+      const x=event.clientX,y=event.clientY
+      if(tap){clearTimeout(timer);sweep(x,y);return}
+      // Distância ao trajeto entre eventos, inclusive com o mouse rápido.
+      const ax=lastX??x,ay=lastY??y
+      lastX=x;lastY=y
+      const dx=x-ax,dy=y-ay
+      let hit=false
+      for(const b of balls){
+        if(b.flying||b.at!=null)continue
+        const t=Math.max(0,Math.min(1,((b.x-ax)*dx+(b.y-ay)*dy)/(dx*dx+dy*dy||1)))
+        const px=ax+dx*t,py=ay+dy*t
+        if(Math.hypot(b.x-px,b.y-py)<b.r+radius*1.35){
+          launch(b,px,py)
+          hit=true
+        }
+      }
+      if(!hit)return
+      clearing=true
+      clearTimeout(timer)
+      timer=setTimeout(()=>sweep(x,y),2200)
+      wake()
+    }
     function step(dt){
       for(const b of balls){
+        if(!b.flying&&elapsed>=b.at)launch(b,b.fromX,b.fromY)
         b.vy+=height*3.3*dt
         b.x+=b.vx*dt
         b.y+=b.vy*dt
@@ -63,8 +114,11 @@
       for(let pass=0;pass<4;pass++){
         for(let i=0;i<balls.length;i++){
           const a=balls[i]
+          if(a.flying)continue
           for(let j=0;j<i;j++){
-            const b=balls[j],dx=b.x-a.x,dy=b.y-a.y,rr=a.r+b.r
+            const b=balls[j]
+            if(b.flying)continue
+            const dx=b.x-a.x,dy=b.y-a.y,rr=a.r+b.r
             const d2=dx*dx+dy*dy
             if(d2>=rr*rr||!d2)continue
             const d=Math.sqrt(d2),nx=dx/d,ny=dy/d
@@ -94,15 +148,21 @@
       }
     }
     function tick(now){
+      animation=0
       const dt=Math.min(.05,(now-previous)/1000)
       previous=now;elapsed+=dt
-      if(!filledAt&&elapsed>=next){
+      if(!clearing&&!filledAt&&elapsed>=next){
         drop()
         next=elapsed+Math.max(.034,.6*Math.exp(-elapsed*.54))*(.65+Math.random()*.7)
         if(area>width*height*1.02)filledAt=elapsed
       }
       const count=Math.ceil(dt*100)
       for(let i=0;i<count;i++)step(dt/count)
+      for(let i=balls.length-1;i>=0;i--){
+        const b=balls[i]
+        if(b.flying&&(b.y>height+b.r||b.x < -b.r||b.x>width+b.r))balls.splice(i,1)
+      }
+      if(clearing&&!balls.length){reset();return}
       ctx.resetTransform()
       ctx.clearRect(0,0,canvas.width,canvas.height)
       for(const b of balls){
@@ -110,21 +170,38 @@
         ctx.setTransform(c,s,-s,c,b.x*scale,b.y*scale)
         ctx.drawImage(icon,-b.r,-b.r,2*b.r,2*b.r)
       }
-      if(!filledAt||elapsed-filledAt<1.7)animation=requestAnimationFrame(tick)
+      if(clearing||!filledAt||elapsed-filledAt<1.7)animation=requestAnimationFrame(tick)
     }
     animation=requestAnimationFrame(tick)
   }
   const options={capture:true,passive:true}
-  for(const event of ['pointermove','keydown','input','click','scroll','wheel','focusin','focusout','resize','pageshow']){
+  window.addEventListener('pointermove',e=>{
+    if(layer)scatter(e,false)
+    else reset()
+  },options)
+  window.addEventListener('click',e=>{
+    if(layer&&e.target===layer)scatter(e,true)
+    else reset()
+  },options)
+  for(const event of ['keydown','input','scroll','wheel','focusin','resize','pageshow']){
     window.addEventListener(event,reset,options)
   }
-  window.addEventListener('pointerdown',()=>{pressed=true;reset()},options)
-  for(const event of ['pointerup','pointercancel','blur']){
-    window.addEventListener(event,()=>{pressed=false;reset()},options)
+  window.addEventListener('focusout',()=>{if(!layer)reset()},options)
+  window.addEventListener('pointerdown',e=>{
+    pressed=true
+    if(layer)scatter(e,false)
+    else reset()
+  },options)
+  for(const event of ['pointerup','pointercancel']){
+    window.addEventListener(event,e=>{
+      pressed=false
+      if(layer)scatter(e,true)
+      else reset()
+    },options)
   }
+  window.addEventListener('blur',()=>{pressed=false;reset()})
   document.addEventListener('visibilitychange',reset)
   motion.addEventListener('change',reset)
   new MutationObserver(reset).observe(document.body,{attributeFilter:['class']})
   reset()
 })()
-
