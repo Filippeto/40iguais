@@ -381,7 +381,7 @@ document.fonts.ready.then(()=>{
    const blocked=reduced.matches||document.body.classList.contains('paused')
    toggle.hidden=blocked
    toggle.textContent=held?'Retomar onda':'Pausar onda'
-   field.classList.toggle('running',inView&&!document.hidden&&!held&&!blocked)
+   $('#onda').classList.toggle('running',inView&&!document.hidden&&!held&&!blocked)
  }
  toggle.onclick=()=>{held=!held;sync()}
  reduced.addEventListener('change',sync)
@@ -391,8 +391,8 @@ document.fonts.ready.then(()=>{
  function build(){
    const width=field.clientWidth,height=field.clientHeight
    if(!width||!height)return
-   const columns=Math.max(1,Math.min(5,Math.round(width/Math.max(400,height*.82))))
-   const rows=Math.max(2,Math.min(15,Math.round(height*5*columns/width)))
+   const columns=2
+   const rows=Math.max(2,Math.min(26,Math.round(height*5*columns/width)))
    const grid=columns+'x'+rows
    if(lastGrid===grid)return
    lastGrid=grid
@@ -425,7 +425,7 @@ document.fonts.ready.then(()=>{
        probe.style.fontVariationSettings='"wght" '+weight+',"slnt" '+angle
        span=Math.max(span,probe.getComputedTextLength()+7)
      }
-     const size=Math.min(99,space*100/span)
+     const size=Math.min(label==='TÊNIS'?99:120,space*100/span)
      for(const el of field.querySelectorAll('.echo')){
        if(el.textContent!==label)continue
        el.setAttribute('font-size',size)
