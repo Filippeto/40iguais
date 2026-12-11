@@ -9,51 +9,37 @@ function styleType(el,w,s=0,m=0){
  el.style.setProperty('--s',s)
  el.style.setProperty('--m',m)
 }
+// Medir fora do fluxo. Durante a rolagem, só os eixos variam.
+let travel=1
+function fitCover(){
+ const probe=document.createElement('div')
+ probe.style.cssText='position:fixed;inset:0 auto auto 0;visibility:hidden;pointer-events:none;contain:strict;width:100%;height:100svh'
+ const letters=[first,suffix].map(node=>{
+   const copy=node.cloneNode(true)
+   copy.removeAttribute('id')
+   copy.style.cssText='font-size:100px;letter-spacing:-.067em;padding-right:.055em'
+   probe.append(copy)
+   return copy
+ })
+ document.body.append(probe)
+ const mobile=matchMedia('(max-width:740px)').matches
+ travel=probe.clientHeight*.55||1
+ let maxWidth=0
+ for(const [weight,slant] of [[900,0],[900,-10],[200,-10],[200,0]]){
+   letters.forEach(el=>styleType(el,weight,slant))
+   const a=letters[0].offsetWidth,b=letters[1].offsetWidth+77
+   maxWidth=Math.max(maxWidth,mobile?Math.max(a,b):a+b)
+ }
+ probe.remove()
+ headline.style.fontSize='min('+headline.clientWidth*94/maxWidth+'px,'+(mobile?32:41)+'svh)'
+}
 function warm(){
- const t=reduced.matches||document.body.classList.contains('paused')?0:clamp(scrollY/(innerHeight*.55))
- let w=spinWeight+(200-spinWeight)*t
+ const t=reduced.matches||document.body.classList.contains('paused')?0:clamp(scrollY/travel)
+ const w=spinWeight+(200-spinWeight)*t
  const angle=spinAngle+(-10-spinAngle)*t
  for(const el of [first,suffix])styleType(el,w,angle)
- headline.style.fontSize='100px'
- const a=first.offsetWidth,b=suffix.offsetWidth+77
- const mobile=matchMedia('(max-width:740px)').matches
- const size=Math.min(innerHeight*(mobile?.32:.41),headline.clientWidth*94/(mobile?Math.max(a,b):a+b))
- headline.style.fontSize=size+'px'
  $('.track').style.setProperty('--tick',(w-200)/7+'%')
 }
-const notes={
- 'a':'Observe o branco dentro do “a”. Conforme o traço engrossa, a abertura e a curva da barriga mudam de proporção.',
- 'g':'Compare a curva que desce abaixo da linha de base. Quanto espaço sobra entre ela e o corpo do “g”?',
- '4':'O encontro da diagonal com a barra horizontal concentra o peso do “4”. Veja o que muda nesse cruzamento.',
- '0':'No placar, o zero divide espaço com o quatro. Repare na largura do vazio central quando o traço engrossa.',
- 'R':'A perna diagonal dá direção ao “R”. Compare o ponto em que ela se separa da curva superior.',
- '&':'Siga o traço no cruzamento central. No peso Black, o espaço entre as curvas fica bem menor.'
-}
-const compare=$('#compare'), glass=$('#glass'), glyphs=[...document.querySelectorAll('.cut span')]
-function showCut(){
- glass.style.setProperty('--at',compare.value+'%')
- compare.setAttribute('aria-valuetext',compare.value+'% Regular, '+(100-compare.value)+'% Black')
-}
-compare.oninput=showCut
-$('#swap').onclick=()=>{compare.value=+compare.value>50?0:100;showCut()}
-function proof(){
- glyphs.forEach((el,i)=>{styleType(el,i?900:400);el.style.fontSize='100px'})
- const size=Math.min(glass.clientHeight*(glass.dataset.glyph==='g'?.91:.99),glass.clientWidth*81/Math.max(...glyphs.map(el=>el.offsetWidth)))
- glyphs.forEach(el=>el.style.fontSize=size+'px')
-}
-for(const c of ['a','g','4','0','R','&']){
- const btn=document.createElement('button')
- btn.textContent=c
- btn.onclick=()=>{
-   for(const other of $('#glyphs').children)other.setAttribute('aria-pressed',other===btn)
-   glass.dataset.glyph=c
-   glyphs.forEach(el=>el.textContent=c)
-   $('#note').textContent=notes[c]
-   compare.value=50;showCut();proof()
- }
- $('#glyphs').append(btn)
-}
-$('#glyphs button').click()
 const adv=$('#adv'), board=$('#score'), sides=[...board.querySelectorAll('button')]
 function score(value){
  adv.value=value
@@ -105,11 +91,13 @@ const studies=[
  ['Na linha','O último O vira a marca da bola no saibro. Por pouco, a curva externa ainda toca a linha branca.'],
  ['Espelho','O mesmo 40 dos dois lados da rede. No centro, a palavra que dá nome ao projeto.']
 ]
-let selected=0
+let selected=2
 function compose(){
- const word=presets[selected].textContent
+ const index=order.indexOf(selected)
+ poster.dataset.study=selected
+ const word=presets[index].textContent
  poster.setAttribute('aria-label',word)
- $('#folio').textContent='0'+(selected+1)+' / 07'
+ $('#folio').textContent='0'+(index+1)+' / 07'
  $('#studyTitle').textContent=studies[selected][0]
  $('#studyNote').textContent=studies[selected][1]
  const main='var(--ink)',accent='var(--spot)'
@@ -200,10 +188,11 @@ function setAxes(values){
 }
 ;[...$('#cuts').children].forEach((b,i)=>b.onclick=()=>setAxes(cuts[i]))
 const presets=[...document.querySelectorAll('#presets button')]
+const order=[2,0,1,3,4,5,6]
 function selectWord(button){
  for(const b of presets)b.setAttribute('aria-pressed',b===button)
- selected=presets.indexOf(button)
- if(!manualColor)theme([0,2,1,3,2,4,1][selected])
+ selected=order[presets.indexOf(button)]
+ if(!manualColor)theme([0,2,4,3,2,4,1][selected])
  compose()
  sample()
  playPoster()
@@ -211,7 +200,6 @@ function selectWord(button){
 presets.forEach(button=>button.onclick=()=>selectWord(button))
 $('#reset').onclick=()=>{
  manualColor=false
- theme(0)
  selectWord(presets[0])
  setAxes(cuts[1])
  $('#axisNote').textContent=tips[0]
@@ -226,7 +214,7 @@ axes.forEach((a,i)=>{
  a.onfocus=explain
  a.oninput=()=>{explain();sample()}
 })
-function layout(){warm();proof();score(adv.value);sample()}
+function layout(){fitCover();warm();score(adv.value);sample()}
 // Cada sequência termina exatamente na composição impressa.
 const replay=$('#replay')
 const posterMotionOff=()=>reduced.matches||document.body.classList.contains('paused')
@@ -348,9 +336,19 @@ new IntersectionObserver(([entry])=>{
 },{threshold:[0,.42]}).observe(poster)
 
 
-theme(0);compose();layout()
-addEventListener('resize',layout)
-addEventListener('scroll',()=>{if(scrollY<innerHeight)warm()},{passive:true})
+theme(4);compose();layout()
+let lastWidth=innerWidth
+addEventListener('resize',()=>{
+ if(innerWidth===lastWidth&&matchMedia('(pointer:coarse)').matches)return
+ lastWidth=innerWidth
+ layout()
+})
+let pending=false
+addEventListener('scroll',()=>{
+ if(pending)return
+ pending=true
+ requestAnimationFrame(()=>{pending=false;warm()})
+},{passive:true})
 reduced.addEventListener('change',layout)
 document.fonts.ready.then(()=>{
  const probe=document.createElement('span')
@@ -373,4 +371,3 @@ document.fonts.ready.then(()=>{
  }else if(!changes('MONO',0,100))axes[2].parentElement.hidden=true
  probe.remove();layout()
 })
-

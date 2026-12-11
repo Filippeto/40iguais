@@ -69,6 +69,7 @@ function wake(){
 function setPause(value){
  paused=value
  document.body.classList.toggle('paused',value)
+ warm()
  pause.textContent=value?'Girar bola':'Pausar giro'
  wake()
 }
@@ -103,6 +104,10 @@ globe.onpointermove=e=>{
  const dx=e.clientX-dragging.x,dy=e.clientY-dragging.y
  dragging.travel+=Math.hypot(dx,dy)
  dragging.x=e.clientX;dragging.y=e.clientY
+ if(e.pointerType==='touch'&&!dragging.horizontal){
+   if(dragging.travel<=6||Math.abs(dy)>Math.abs(dx))return
+   dragging.horizontal=true
+ }
  if(dragging.travel>4)turn(dx,dy)
 }
 globe.onpointerup=e=>{
